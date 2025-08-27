@@ -39,14 +39,13 @@ module.exports = (env) => {
         filename: "remoteEntry.js",
         exposes: { "./CheckoutApp": "./src/App.jsx" },
         remotes: {
-          host_app: "host_app@https://shell-app-psi.vercel.app/remoteEntry.js",
+          host_app: "host_app@http://localhost:3000/remoteEntry.js",
         },
         shared: {
-          react: { singleton: true, eager: true, requiredVersion: '^18.0.0' },
-          'react-dom': { singleton: true, eager: true, requiredVersion: '^18.0.0' },
-          '@reduxjs/toolkit': { singleton: true, eager: true },
-          'react-redux': { singleton: true, eager: true }
-
+          react: { singleton: true, requiredVersion: '^18.0.0' },
+          'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
+          '@reduxjs/toolkit': { singleton: true },
+          'react-redux': { singleton: true }
         }
       }),
       new HtmlWebpackPlugin({
