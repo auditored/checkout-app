@@ -1,8 +1,7 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 
-// Host'tan cart slice actions'larını import et
-import { removeFromCart, decreaseQuantity, clearCart } from "host_app/cartSlice";
+import { removeFromCart, decreaseQuantity, clearCart } from "host_app/cartActions";
 
 export default function CheckoutApp() {
   const dispatch = useDispatch();
