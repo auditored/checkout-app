@@ -10,6 +10,12 @@ const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers: {
+        hydrateCart: (state, action) => {
+            const { items = [], totalPrice = 0, totalQuantity = 0 } = action.payload || {};
+            state.items = items;
+            state.totalPrice = totalPrice;
+            state.totalQuantity = totalQuantity;
+        },
         addToCart: (state, action) => {
             const product = action.payload;
             const existing = state.items.find((item) => item.id === product.id);
@@ -51,6 +57,6 @@ const cartSlice = createSlice({
     },
 });
 
-export const { addToCart, removeFromCart, decreaseQuantity, clearCart } =
+export const { hydrateCart, addToCart, removeFromCart, decreaseQuantity, clearCart } =
     cartSlice.actions;
 export default cartSlice.reducer;
